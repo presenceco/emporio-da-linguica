@@ -45,6 +45,12 @@ No JSON, troque `"foto": "TODO"` por `"foto": "maria-bonita"`. `cor_rotulo` é a
 node tools/comprimir-video.js "C:\caminho\corte.mp4" corte 4
 ```
 
+Para usar só um trecho, informe o começo e o fim em segundos (a capa continua contada no vídeo inteiro):
+
+```
+node tools/comprimir-video.js "C:caminhopreparo.mp4" vacuo 38 --de=31 --ate=47
+```
+
 3. No JSON, troque `"video": "TODO"` por:
 
 ```json
