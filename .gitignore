@@ -1,0 +1,7 @@
+node_modules/
+.vercel/
+.playwright-mcp/
+.claude/
+*.log
+Thumbs.db
+.DS_Store

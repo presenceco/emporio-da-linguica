@@ -1,0 +1,152 @@
+{
+  "_leia": "Tudo o que muda na página fica aqui. 'TODO' = dado que falta (não aparece na página). 'confirmado': false = texto de exemplo do design, confirmar com o cliente antes de publicar. {pedido_minimo_kg}, {peso_pacote_g} e {total_sabores} são preenchidos sozinhos.",
+
+  "contato": {
+    "whatsapp": "5586981745894",
+    "telefone_exibicao": "(86) 98174-5894",
+    "mensagem": "Olá! Vim pelo site do Empório Linguiça e gostaria de fazer um pedido no atacado. Pode me passar as informações?",
+    "endereco": "TODO",
+    "horario": { "valor": "Seg. a sáb., das 7h às 17h", "confirmado": false }
+  },
+
+  "pedido_minimo_kg": 15,
+  "peso_pacote_g": 500,
+  "precos_validos_a_partir_de": { "valor": "04/12/2026", "confirmado": false },
+
+  "sabores": [
+    {
+      "id": "suina-tradicional",
+      "nome": "Suína tradicional",
+      "tipo": "Suína",
+      "descricao": "Carne suína bem temperada. O sabor clássico do churrasco.",
+      "preco_kg": 34,
+      "foto": "suina-tradicional",
+      "cor_rotulo": "#2f6b2a"
+    },
+    {
+      "id": "suina-coalho",
+      "nome": "Suína com queijo coalho",
+      "tipo": "Suína",
+      "descricao": "Carne suína com pedaços de queijo coalho.",
+      "preco_kg": 38,
+      "foto": "suina-coalho",
+      "cor_rotulo": "#2b2b2b"
+    },
+    {
+      "id": "frango-bacon-coalho",
+      "nome": "Frango, bacon e queijo coalho",
+      "tipo": "Frango",
+      "descricao": "Frango com bacon e pedaços de queijo coalho.",
+      "preco_kg": 38,
+      "foto": "frango-bacon-coalho",
+      "cor_rotulo": "#8f430a"
+    },
+    {
+      "id": "carne-de-sol",
+      "nome": "Carne de sol, coalho e manteiga",
+      "tipo": "Bovina",
+      "descricao": "Carne de sol com queijo coalho e manteiga.",
+      "preco_kg": 42,
+      "foto": "carne-de-sol",
+      "cor_rotulo": "#7a2416"
+    },
+    {
+      "id": "carneiro-coalho",
+      "nome": "Carneiro com queijo coalho",
+      "tipo": "Carneiro",
+      "descricao": "Carne de carneiro com queijo coalho.",
+      "preco_kg": 52,
+      "foto": "carneiro-coalho",
+      "cor_rotulo": "#4b2670"
+    },
+    {
+      "id": "cupim-laranja",
+      "nome": "Cupim na laranja",
+      "tipo": "Bovina",
+      "descricao": "Cupim temperado na laranja.",
+      "preco_kg": 42,
+      "foto": "cupim-laranja",
+      "cor_rotulo": "#182a66"
+    },
+    {
+      "id": "maria-bonita",
+      "nome": "Maria Bonita",
+      "tipo": "Suína",
+      "descricao": "Doce e salgada: pernil suíno, queijo coalho e goiabada.",
+      "preco_kg": 40,
+      "foto": "TODO",
+      "cor_rotulo": "#8c1f3d",
+      "novo": true,
+      "etiqueta": "Agridoce"
+    }
+  ],
+
+  "condicoes": [
+    { "icone": "balanca", "rotulo": "Pedido mínimo", "valor": "{pedido_minimo_kg} kg por pedido", "detalhe": "Pode misturar os sabores.", "confirmado": false },
+    { "icone": "pacote", "rotulo": "Embalagem", "valor": "Pacotes de {peso_pacote_g} g", "detalhe": "Embalados a vácuo.", "confirmado": true },
+    { "icone": "cartao", "rotulo": "Pagamento", "valor": "Pix, dinheiro ou boleto", "detalhe": "Combine na hora do pedido.", "confirmado": false },
+    { "icone": "caminhao", "rotulo": "Região e dias de entrega", "valor": "TODO", "detalhe": "TODO" },
+    { "icone": "floco", "rotulo": "Validade e conservação", "valor": "TODO", "detalhe": "TODO" },
+    { "icone": "caixas", "rotulo": "Unidades por caixa", "valor": "TODO", "detalhe": "TODO" }
+  ],
+
+  "etapas": [
+    {
+      "palavra": "Corte",
+      "icone": "faca",
+      "titulo": "Corte das carnes",
+      "frase": "Carne escolhida e cortada na hora.",
+      "video": "TODO"
+    },
+    {
+      "palavra": "Linguiça",
+      "icone": "linguica",
+      "titulo": "Formando a linguiça",
+      "frase": "Tempero na medida e linguiça feita aqui.",
+      "video": {
+        "arquivo": "assets/videos/preparo.mp4",
+        "capa": "assets/capas/preparo.webp",
+        "duracao": "0:50",
+        "descricao": "Linguiça sendo formada na fábrica",
+        "foco": "50% 30%"
+      }
+    },
+    {
+      "palavra": "Vácuo",
+      "icone": "pacote",
+      "titulo": "Embalagem a vácuo",
+      "frase": "Pacotes de {peso_pacote_g} g fechados a vácuo.",
+      "video": "TODO"
+    },
+    {
+      "palavra": "Estoque",
+      "icone": "floco",
+      "titulo": "Estoque congelado",
+      "frase": "Freezers cheios e tudo bem conservado.",
+      "video": "TODO"
+    }
+  ],
+
+  "entregas": [
+    {
+      "legenda": "Entrega na loja do cliente",
+      "video": {
+        "arquivo": "assets/videos/entrega-1.mp4",
+        "capa": "assets/capas/entrega-1.webp",
+        "duracao": "0:28",
+        "descricao": "Pacote de linguiça na chegada à loja de um cliente",
+        "foco": "50% 45%"
+      }
+    },
+    {
+      "legenda": "Freezer do cliente abastecido",
+      "video": {
+        "arquivo": "assets/videos/entrega-2.mp4",
+        "capa": "assets/capas/entrega-2.webp",
+        "duracao": "0:27",
+        "descricao": "Freezer do cliente cheio de linguiças",
+        "foco": "50% 55%"
+      }
+    }
+  ]
+}
