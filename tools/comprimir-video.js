@@ -3,15 +3,19 @@
 //   2º argumento: nome do arquivo gerado
 //   3º argumento: segundo do vídeo que vira a capa (padrão: 1)
 //   --com-audio mantém o som (por padrão o som é removido)
+//   --de=31 --ate=47 usa só esse trecho (em segundos); a capa continua contada no vídeo inteiro
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
 const args = process.argv.slice(2);
 const comAudio = args.includes('--com-audio');
-const [entrada, nome, capaEm = '1'] = args.filter((a) => a !== '--com-audio');
+const opcao = (chave) => args.find((a) => a.startsWith(`--${chave}=`))?.split('=')[1];
+const de = opcao('de');
+const ate = opcao('ate');
+const [entrada, nome, capaEm = '1'] = args.filter((a) => !a.startsWith('--'));
 if (!entrada || !nome) {
-  console.log('Uso: node tools/comprimir-video.js <video> <nome> [segundo-da-capa] [--com-audio]');
+  console.log('Uso: node tools/comprimir-video.js <video> <nome> [segundo-da-capa] [--com-audio] [--de=s] [--ate=s]');
   process.exit(1);
 }
 
@@ -35,7 +39,8 @@ fs.mkdirSync(path.dirname(capa), { recursive: true });
 const escala = "scale='min(720,iw)':-2"; // no máximo 720 px de largura (vídeo em pé), sem ampliar
 const audio = comAudio ? ['-c:a', 'aac', '-b:a', '64k', '-ac', '1'] : ['-an'];
 
-execFileSync(ffmpeg, ['-v', 'error', '-y', '-i', entrada, '-vf', escala,
+execFileSync(ffmpeg, ['-v', 'error', '-y',
+  ...(de ? ['-ss', de] : []), ...(ate ? ['-to', ate] : []), '-i', entrada, '-vf', escala,
   '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-maxrate', '900k', '-bufsize', '1800k',
   '-pix_fmt', 'yuv420p', '-profile:v', 'main', ...audio,
   '-movflags', '+faststart', '-map_metadata', '-1', video], { stdio: 'inherit' });

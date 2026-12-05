@@ -104,9 +104,9 @@
       "titulo": "Formando a linguiça",
       "frase": "Tempero na medida e linguiça feita aqui.",
       "video": {
-        "arquivo": "assets/videos/preparo.mp4",
-        "capa": "assets/capas/preparo.webp",
-        "duracao": "0:50",
+        "arquivo": "assets/videos/preparo-2.mp4",
+        "capa": "assets/capas/preparo-2.webp",
+        "duracao": "0:30",
         "descricao": "Linguiça sendo formada na fábrica",
         "foco": "50% 30%"
       }
@@ -116,7 +116,13 @@
       "icone": "pacote",
       "titulo": "Embalagem a vácuo",
       "frase": "Pacotes de {peso_pacote_g} g fechados a vácuo.",
-      "video": "TODO"
+      "video": {
+        "arquivo": "assets/videos/vacuo.mp4",
+        "capa": "assets/capas/vacuo.webp",
+        "duracao": "0:16",
+        "descricao": "Pacotes de linguiça rotulados e embalados a vácuo",
+        "foco": "50% 45%"
+      }
     },
     {
       "palavra": "Estoque",
