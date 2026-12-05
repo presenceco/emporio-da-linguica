@@ -84,7 +84,7 @@
   "condicoes": [
     { "icone": "balanca", "rotulo": "Pedido mínimo", "valor": "{pedido_minimo_kg} kg por pedido", "detalhe": "Pode misturar os sabores.", "confirmado": false },
     { "icone": "pacote", "rotulo": "Embalagem", "valor": "Pacotes de {peso_pacote_g} g", "detalhe": "Embalados a vácuo.", "confirmado": true },
-    { "icone": "cartao", "rotulo": "Pagamento", "valor": "Pix, dinheiro ou boleto", "detalhe": "Combine na hora do pedido.", "confirmado": false },
+    { "icone": "cartao", "rotulo": "Pagamento", "valor": "Pix, dinheiro ou cartão", "detalhe": "Combine na hora do pedido.", "confirmado": true },
     { "icone": "caminhao", "rotulo": "Região e dias de entrega", "valor": "TODO", "detalhe": "TODO" },
     { "icone": "floco", "rotulo": "Validade e conservação", "valor": "TODO", "detalhe": "TODO" },
     { "icone": "caixas", "rotulo": "Unidades por caixa", "valor": "TODO", "detalhe": "TODO" }
