@@ -92,10 +92,17 @@
 
   "etapas": [
     {
+      "palavra": "Seleção",
+      "icone": "carne",
+      "titulo": "Seleção das carnes",
+      "frase": "A carne é escolhida antes de tudo.",
+      "video": "TODO"
+    },
+    {
       "palavra": "Corte",
       "icone": "faca",
       "titulo": "Corte das carnes",
-      "frase": "Carne escolhida e cortada na hora.",
+      "frase": "Carne cortada na hora, aqui na fábrica.",
       "video": {
         "arquivo": "assets/videos/corte.mp4",
         "capa": "assets/capas/corte.webp",
@@ -160,5 +167,16 @@
         "foco": "50% 55%"
       }
     }
-  ]
+  ],
+
+  "fabrica": {
+    "texto": "O Empório Linguiça é uma fábrica de Teresina-PI que faz linguiça para revenda. Tudo acontece aqui: a carne é escolhida, cortada, temperada, embutida e embalada a vácuo antes de ir para o freezer.",
+    "historia": "TODO",
+    "fotos": [
+      { "foto": "bancada", "formato": "largo", "legenda": "Moedor de carne, embutidora e bancadas da produção" },
+      { "foto": "embutidora", "formato": "alto", "legenda": "Embutidora, onde a linguiça ganha forma" },
+      { "foto": "freezers", "formato": "alto", "legenda": "Freezers ao lado da produção" },
+      { "foto": "producao", "formato": "largo", "legenda": "Sala de produção" }
+    ]
+  }
 }
