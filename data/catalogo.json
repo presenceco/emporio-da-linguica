@@ -96,7 +96,13 @@
       "icone": "faca",
       "titulo": "Corte das carnes",
       "frase": "Carne escolhida e cortada na hora.",
-      "video": "TODO"
+      "video": {
+        "arquivo": "assets/videos/corte.mp4",
+        "capa": "assets/capas/corte.webp",
+        "duracao": "0:30",
+        "descricao": "Cortes de carne escolhidos na fábrica",
+        "foco": "50% 40%"
+      }
     },
     {
       "palavra": "Linguiça",
