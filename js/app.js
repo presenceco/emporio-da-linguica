@@ -142,22 +142,29 @@
       </figure>`).join('');
   }
 
-  /* Fotos da fábrica: "largo" ocupa a largura toda (4:3); dois "alto" seguidos ficam lado a lado (3:4). */
+  /* Fotos da fábrica. "foto" + "largo": deitada (4:3), largura toda.
+     "fotos": [a, b] + "colagem": duas fotos em pé (3:4) juntas, com uma frase só. */
+  function imagemFabrica(nome, largo) {
+    const base = `assets/fabrica/${esc(nome)}`;
+    const [menor, maior] = largo ? [480, 900] : [240, 480];
+    return `<img src="${base}-${menor}.webp" srcset="${base}-${menor}.webp ${menor}w, ${base}-${maior}.webp ${maior}w"
+      sizes="${largo ? '(min-width: 480px) 448px, calc(100vw - 32px)' : '(min-width: 480px) 222px, calc(50vw - 18px)'}"
+      width="${largo ? 900 : 480}" height="${largo ? 675 : 640}" loading="lazy" decoding="async" alt="">`;
+  }
+
   function fabrica() {
     const f = dados.fabrica;
-    const fotos = (f?.fotos || []).filter((foto) => !falta(foto.foto));
-    if (!f || fotos.length === 0) return;
+    const itens = (f?.fotos || [])
+      .map((item) => ({ ...item, nomes: (item.fotos || [item.foto]).filter((n) => !falta(n)) }))
+      .filter((item) => item.nomes.length);
+    if (!f || itens.length === 0) return;
     $('#fabrica').hidden = false;
     $('#fabrica-texto').innerHTML = [f.texto, f.historia].filter((p) => !falta(p)).map((p) => `<p>${t(p)}</p>`).join('');
-    $('#fabrica-fotos').innerHTML = fotos.map((foto) => {
-      const base = `assets/fabrica/${esc(foto.foto)}`;
-      const largo = foto.formato !== 'alto';
-      const [menor, maior] = largo ? [480, 900] : [240, 480];
-      return `<figure class="${largo ? 'foto-larga' : 'foto-alta'}">
-        <img src="${base}-${menor}.webp" srcset="${base}-${menor}.webp ${menor}w, ${base}-${maior}.webp ${maior}w"
-          sizes="${largo ? '(min-width: 480px) 448px, calc(100vw - 32px)' : '(min-width: 480px) 218px, calc(50vw - 22px)'}"
-          width="${largo ? 900 : 480}" height="${largo ? 675 : 640}" loading="lazy" decoding="async" alt="">
-        <figcaption>${t(foto.legenda)}</figcaption>
+    $('#fabrica-fotos').innerHTML = itens.map((item) => {
+      const colagem = item.nomes.length > 1;
+      return `<figure class="${colagem ? 'colagem' : 'foto-larga'}">
+        ${colagem ? `<div>${item.nomes.map((n) => imagemFabrica(n, false)).join('')}</div>` : imagemFabrica(item.nomes[0], true)}
+        <figcaption>${t(item.legenda)}</figcaption>
       </figure>`;
     }).join('');
   }

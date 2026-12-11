@@ -96,7 +96,13 @@
       "icone": "carne",
       "titulo": "Seleção das carnes",
       "frase": "A carne é escolhida antes de tudo.",
-      "video": "TODO"
+      "video": {
+        "arquivo": "assets/videos/selecao.mp4",
+        "capa": "assets/capas/selecao.webp",
+        "duracao": "0:33",
+        "descricao": "Carnes embaladas a vácuo sendo conferidas",
+        "foco": "50% 45%"
+      }
     },
     {
       "palavra": "Corte",
@@ -174,9 +180,7 @@
     "historia": "TODO",
     "fotos": [
       { "foto": "bancada", "formato": "largo", "legenda": "Moedor de carne, embutidora e bancadas da produção" },
-      { "foto": "embutidora", "formato": "alto", "legenda": "Embutidora, onde a linguiça ganha forma" },
-      { "foto": "freezers", "formato": "alto", "legenda": "Freezers ao lado da produção" },
-      { "foto": "producao", "formato": "largo", "legenda": "Sala de produção" }
+      { "fotos": ["embutidora", "freezers"], "formato": "colagem", "legenda": "Ambiente sempre limpo, higienizado e no melhor estado para a fabricação das melhores linguiças de Teresina e região!" }
     ]
   }
 }

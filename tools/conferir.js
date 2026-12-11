@@ -35,8 +35,9 @@ dados.sabores.forEach((s) => {
   existe(item.video.capa, item.titulo || item.legenda);
 });
 (dados.fabrica?.fotos || []).forEach((f) => {
-  if (!f.foto || f.foto === 'TODO') return;
-  (f.formato === 'alto' ? [240, 480] : [480, 900]).forEach((l) => existe(`assets/fabrica/${f.foto}-${l}.webp`, `Fábrica: ${f.legenda}`));
+  const nomes = (f.fotos || [f.foto]).filter((n) => n && n !== 'TODO');
+  const larguras = nomes.length > 1 ? [240, 480] : [480, 900];
+  nomes.forEach((n) => larguras.forEach((l) => existe(`assets/fabrica/${n}-${l}.webp`, `Fábrica: ${f.legenda}`)));
 });
 if (fs.readFileSync(path.join(raiz, 'index.html'), 'utf8').includes('SEU-DOMINIO')) pendencias.push('falta definir o domínio (node tools/definir-dominio.js)');
 

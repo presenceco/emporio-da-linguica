@@ -73,10 +73,10 @@ O FFmpeg é instalado com `winget install Gyan.FFmpeg.Essentials`.
 
 ## Fotos da fábrica
 
-Ficam em `assets/fabrica/` e são listadas em `fabrica.fotos` no JSON. Cada foto tem um `formato`:
+Ficam em `assets/fabrica/` e são listadas em `fabrica.fotos` no JSON. Há dois tipos:
 
-- `"largo"` (deitada, 4:3): ocupa a largura toda. Gere 480 e 900 px de largura.
-- `"alto"` (em pé, 3:4): duas seguidas ficam lado a lado. Gere 240 e 480 px.
+- Foto deitada (4:3), na largura toda: `{ "foto": "bancada", "formato": "largo", "legenda": "..." }`. Gere 480 e 900 px de largura.
+- Colagem de duas fotos em pé (3:4) com uma frase só: `{ "fotos": ["embutidora", "freezers"], "formato": "colagem", "legenda": "..." }`. Gere 240 e 480 px de cada.
 
 ```
 ffmpeg -i foto.jpg -vf scale=480:-2 -quality 74 assets/fabrica/camara-480.webp
